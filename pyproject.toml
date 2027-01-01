@@ -1,0 +1,9 @@
+[project]
+name = "patchproof"
+version = "0.1.0"
+description = "Validate a Git patch against an older branch before backporting it"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
