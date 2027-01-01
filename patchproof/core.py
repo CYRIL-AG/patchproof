@@ -20,6 +20,8 @@ class Result:
     detail: str
     tests_passed: bool | None = None  # None means the tests were not run
     test_output: str = ""
+    baseline_passed: bool | None = None  # tests before the patch
+    baseline_output: str = ""
 
 
 def git(cwd, *args):
@@ -101,6 +103,10 @@ def check_patch(repo, ref, patch, config=None):
                         proc.stderr.strip())
 
         if result.applies and tests:
+            result.baseline_passed, result.baseline_output = run_tests(work, *tests)
+            # Remove anything the first run changed, in the temporary copy only.
+            git_ok(work, "reset", "--quiet", "--hard")
+            git_ok(work, "clean", "-fdxq")
             git_ok(work, "apply", str(patch))
             result.tests_passed, result.test_output = run_tests(work, *tests)
 

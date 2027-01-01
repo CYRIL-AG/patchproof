@@ -27,6 +27,9 @@ To run tests on the patched copy, add `--config patchproof.toml`:
 
 To save `report.json` and `report.md`, add `--report-dir reports`.
 
+Tests run twice in the temporary copy, before and after the patch, to show whether
+the patch changed the outcome.
+
 Exit code: `0` success, `1` patch does not apply or tests fail, `2` the check could not run.
 The test command runs code from the target repository, so use only code you trust.
 

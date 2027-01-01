@@ -3,7 +3,7 @@ import argparse
 import sys
 
 from .core import PatchProofError, check_patch
-from .report import write_reports
+from .report import verdict, write_reports
 
 
 def main(argv=None):
@@ -30,7 +30,9 @@ def main(argv=None):
         print(result.detail)
     if args.config:
         status = {True: "PASS", False: "FAIL", None: "NOT RUN"}
+        print(f"Tests before patch: {status[result.baseline_passed]}")
         print(f"Regression tests: {status[result.tests_passed]}")
+        print(f"Verdict: {verdict(result)}")
         if result.tests_passed is False:
             print(result.test_output[-4000:])
 
